@@ -1,0 +1,82 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="/src/style.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
+
+</head>
+<body>
+  <main class="min-h-screen p-4 bg-gray-50 dark:bg-gray-900">
+    
+    <!-- Upload Button - Top Left -->
+    <button onclick="showPopUp()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center gap-2">
+      <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h3a3 3 0 0 0 0-6h-.025a5.56 5.56 0 0 0 .025-.5A5.5 5.5 0 0 0 7.207 9.021C7.137 9.017 7.071 9 7 9a4 4 0 1 0 0 8h2.167M12 19v-9m0 0-2 2m2-2 2 2"/>
+      </svg>
+      Upload File
+    </button>
+
+    <!-- Upload Modal Overlay - Hidden by default -->
+    <div class="upload-modal pop fixed inset-0 items-center justify-center backdrop-blur-sm bg-black/30 dark:bg-black/50 z-50 hidden">
+      
+      <div class="flex flex-col items-center gap-4">
+        <!-- Upload Form -->
+        <form action="/upload-file" method="POST" enctype="multipart/form-data" class="flex items-center justify-center w-96">
+          <label for="dropzone-file" class="flex flex-col items-center justify-center w-full h-64 bg-white dark:bg-gray-800 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+            <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                <svg class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h3a3 3 0 0 0 0-6h-.025a5.56 5.56 0 0 0 .025-.5A5.5 5.5 0 0 0 7.207 9.021C7.137 9.017 7.071 9 7 9a4 4 0 1 0 0 8h2.167M12 19v-9m0 0-2 2m2-2 2 2"/>
+                </svg>
+                <p class="mb-2 text-sm text-gray-500 dark:text-gray-400">
+                  <span class="font-semibold">Click to upload</span> or drag and drop
+                </p>
+                <p class="text-xs text-gray-500 dark:text-gray-400">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
+            </div>
+            <input id="dropzone-file" name="file" type="file" class="hidden" />
+          </label>
+          <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors">
+          Upload
+        </button>
+        </form>
+
+        <!-- Upload File Button Below -->
+        <!-- <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors">
+          Upload
+        </button> -->
+
+        <!-- Close Button -->
+        <button onclick="hidePopUp()" class="mt-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 text-sm underline">
+          Cancel
+        </button>
+      </div>
+
+    </div>
+    <div class="files mt-3 flex flex-col gap-2">
+      <% files.forEach((file)=>{ %>
+      <div class="p-2 cursor-pointer rounded-md bg-gray-300 flex justify-between items-center" >
+        <h1><%= file.filename %></h1>
+        <a href="/download/<%= file._id %>"
+        class="text-blue-500 hover:text-black-700">
+        <i class="ri-download-line"></i>
+        </a>
+
+      </div>
+      <% }) %>
+    </div>
+    
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+  <script>
+    function showPopUp() {
+      document.querySelector('.upload-modal').style.display = 'flex';
+    }
+    function hidePopUp() {
+      document.querySelector('.upload-modal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
